@@ -29,11 +29,16 @@ longer have congruent lambda lists, so this is a major release.
 
 ### Added
 
+- Each of the 26 alternate gate names has a method on `quantum-system`
+  that calls its main gate with the same arguments, so an implementation
+  needs methods on the main names only. A method an implementation defines
+  on an alternate name for its own subclass of `quantum-system` is more
+  specific, so it runs instead.
 - `square-root-of-swap` is exported. Version 1.0.0 defined it as the
   alternate name of `sqrt-swap`, but left it out of the export list. None of OPEN-BLACKFIRE's dependencies exports a symbol of that
   name, so packages that use PROTOCOL-PHI alongside them gain no conflict.
 - A test suite, `protocol-phi/test`, written with
-  [cl-falsify](https://github.com/thephoeron/cl-falsify): 16 tests that
+  [cl-falsify](https://github.com/thephoeron/cl-falsify): 18 tests that
   check the interface against the published API and check that an
   implementation written against it receives its calls unchanged. Run it
   with `(asdf:test-system "protocol-phi")`.
@@ -57,7 +62,7 @@ longer have congruent lambda lists, so this is a major release.
 - The licence comment at the top of each source file pointed to
   `open-blackfire/LICENSE`; it now points to `protocol-phi/LICENSE`.
 
-No class changed.
+No class changed, and every main gate still has no methods.
 
 ## [1.0.0] - 2022-03-25
 

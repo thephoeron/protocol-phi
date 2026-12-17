@@ -24,8 +24,9 @@ methods for its own classes.
   `(hadamard system qubit)` and `(cnot system qubit[0] qubit[1])`. Most gates
   also have a second name that takes exactly the same arguments, such as `h`
   for `hadamard` and `controlled-not` for `cnot`. The two names are separate
-  generic functions, so an implementation defines a method on each name it
-  supports.
+  generic functions, and the alternate name has a method on `quantum-system`
+  that passes its arguments on to the main name, so an implementation needs
+  methods on the main names only.
 
 An implementation looks like this:
 
@@ -35,7 +36,12 @@ An implementation looks like this:
 
 (defmethod phi:hadamard ((system my-simulator) qubit)
   ...)
+
+(phi:h (make-instance 'my-simulator) 0)   ; calls the HADAMARD method above
 ```
+
+An implementation can still define its own method on an alternate name for
+its class; that method is more specific than the pass-on, so it runs instead.
 
 Calling a gate that no method covers signals an error.
 
