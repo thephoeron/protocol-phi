@@ -1,1 +1,6 @@
-theme: jekyll-theme-hacker
+remote_theme: pages-themes/minimal@v0.2.0
+plugins:
+  - jekyll-remote-theme
+title: PROTOCOL-PHI
+description: The generic interface you follow to define custom quantum systems with OPEN-BLACKFIRE in Common Lisp.
+logo: /assets/images/protocol-phi-logo.png
