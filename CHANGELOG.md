@@ -4,17 +4,36 @@ All notable changes to PROTOCOL-PHI are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-17
+## [2.0.0] - 2026-12-17
+
+### Changed (breaking)
+
+- `fredkin` and `cswap` take the three qubits of the Fredkin
+  (controlled-SWAP) gate, `(quantum-system qubit[0] qubit[1] qubit[2])`,
+  as `toffoli` does. In 1.0.0 they took one qubit.
+- Each alternate gate name takes exactly its main name's lambda list,
+  parameter names included. In 1.0.0 most took one `quantum-register` in
+  place of the main name's qubits, so `controlled-not`, `cphase`,
+  `square-root-of-swap`, `cx`, `cy`, `cz`, `ch`, `deutsch` and `barenco`
+  took fewer arguments than `cnot`, `controlled-phase`, `sqrt-swap`,
+  `controlled-pauli-x`, `controlled-pauli-y`, `controlled-pauli-z`,
+  `controlled-hadamard`, `d-theta` and `b[3]`. `unitary`, `x`,
+  `quantum-not`, `y`, `z`, `srn`, `h`, `t-gate`, `adjoint-pi/8`, `tdg`,
+  `s-gate`, `s-dagger` and `adjoint-pi/4` kept their argument count and
+  renamed the parameter to `qubit`.
+- Every other gate's qubits and parameters were checked against published
+  definitions and are unchanged (see the pull request for the sources).
+
+Methods written for the 1.0.0 lambda lists of these generic functions no
+longer have congruent lambda lists, so this is a major release.
 
 ### Added
 
 - `square-root-of-swap` is exported. Version 1.0.0 defined it as the
-  register form of `sqrt-swap`, like every other alternate gate name, but
-  left it out of the export list. It is a new public name, so this is a minor
-  release. None of OPEN-BLACKFIRE's dependencies exports a symbol of that
+  alternate name of `sqrt-swap`, but left it out of the export list. None of OPEN-BLACKFIRE's dependencies exports a symbol of that
   name, so packages that use PROTOCOL-PHI alongside them gain no conflict.
 - A test suite, `protocol-phi/test`, written with
-  [cl-falsify](https://github.com/thephoeron/cl-falsify): 15 tests that
+  [cl-falsify](https://github.com/thephoeron/cl-falsify): 16 tests that
   check the interface against the published API and check that an
   implementation written against it receives its calls unchanged. Run it
   with `(asdf:test-system "protocol-phi")`.
@@ -38,7 +57,7 @@ All notable changes to PROTOCOL-PHI are listed here. The format follows
 - The licence comment at the top of each source file pointed to
   `open-blackfire/LICENSE`; it now points to `protocol-phi/LICENSE`.
 
-No generic function, lambda list or class changed.
+No class changed.
 
 ## [1.0.0] - 2022-03-25
 

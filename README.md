@@ -22,10 +22,10 @@ methods for its own classes.
   function and any further arguments.
 - **Gates and measurements.** Each takes a quantum system first: for example
   `(hadamard system qubit)` and `(cnot system qubit[0] qubit[1])`. Most gates
-  also have a second name that takes a quantum register instead of qubits, such
-  as `h` for `hadamard` and `controlled-not` for `cnot`. The two names are
-  separate generic functions, so an implementation defines a method on each
-  name it supports.
+  also have a second name that takes exactly the same arguments, such as `h`
+  for `hadamard` and `controlled-not` for `cnot`. The two names are separate
+  generic functions, so an implementation defines a method on each name it
+  supports.
 
 An implementation looks like this:
 
@@ -107,7 +107,7 @@ Results are from the CI run on 2026-12-17.
 
 ## About this release
 
-Release 1.1.0 was prepared by Claude (Anthropic's AI model): it reviewed the
+Release 2.0.0 was prepared by Claude (Anthropic's AI model): it reviewed the
 code, fixed the bugs listed in the [changelog](CHANGELOG.md), and wrote the
 cl-falsify suite, the CI and this README. It was orchestrated by "the
 Phoeron" Colin J.E. Lupton, who wrote PROTOCOL-PHI and maintains it.
