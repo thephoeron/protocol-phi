@@ -1,5 +1,5 @@
 ;; Copyright (c) 2022, "the Phoeron" Colin J.E. Lupton <thephoeron@protonmail.com>
-;; Released under the MIT License. See open-blackfire/LICENSE for more information.
+;; Released under the MIT License. See protocol-phi/LICENSE for more information.
 
 (in-package :cl-user)
 
@@ -50,7 +50,7 @@
            #:adjoint-pi/8 #:t-dagger #:tdg
            #:s-gate #:pi/4
            #:adjoint-pi/4 #:s-dagger #:sdg
-           #:sqrt-swap
+           #:sqrt-swap #:square-root-of-swap
            #:controlled-hadamard #:ch
            #:controlled-pauli-x #:cx
            #:controlled-pauli-y #:cy

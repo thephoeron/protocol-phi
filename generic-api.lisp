@@ -1,5 +1,5 @@
 ;; Copyright (c) 2022, "the Phoeron" Colin J.E. Lupton <thephoeron@protonmail.com>
-;; Released under the MIT License. See open-blackfire/LICENSE for more information.
+;; Released under the MIT License. See protocol-phi/LICENSE for more information.
 
 (in-package :protocol-phi)
 
@@ -42,7 +42,7 @@
 ;;;; === [[ :: PAULI-X GATE (aka, QUANTUM-NOT GATE) :: ]] ================================================================================================= ;;;;
 
 (defgeneric pauli-x (quantum-system qubit)
-  (:documentation "Pauli-X Gate (1-Qubit): also known as QNOT, the Quantum-NOT Gate.."))
+  (:documentation "Pauli-X Gate (1-Qubit): also known as QNOT, the Quantum-NOT Gate."))
 
 (defgeneric x (quantum-system quantum-register)
   (:documentation "Alternate name for Quantum Operator #'PAULI-X."))
@@ -144,7 +144,7 @@
 ;;;; Phase shift: $R_{\phi}$
 
 (defgeneric rotation (quantum-system qubit phi)
-  (:documentation "R_{\phi} Rotation Gate, a.k.a., phase-shift operator."))
+  (:documentation "R_{\\phi} Rotation Gate, a.k.a., phase-shift operator."))
 
 ;;;; Standard Rotations
 
@@ -163,7 +163,7 @@
   (:documentation "T-Gate, a.k.a., Quantum Operator #'PI/8."))
 
 (defgeneric pi/8 (quantum-system qubit)
-  (:documentation "Quantum Operator {\pi}/8, a.k.a., T-Gate."))
+  (:documentation "Quantum Operator {\\pi}/8, a.k.a., T-Gate."))
 
 ;;;; T^dagger (adjoint pi/8)
 
@@ -171,7 +171,7 @@
   (:documentation "Alternate name for Quantum Operator #'T-DAGGER."))
 
 (defgeneric t-dagger (quantum-system qubit)
-  (:documentation "T^{\dagger}-Gate, a.k.a., the Adjoint of {\pi}/8."))
+  (:documentation "T^{\\dagger}-Gate, a.k.a., the Adjoint of {\\pi}/8."))
 
 (defgeneric tdg (quantum-system quantum-register)
   (:documentation "Alternate name for Quantum Operator #'T-DAGGER."))
@@ -182,12 +182,12 @@
   (:documentation "Alternate name for Quantum Operator #'PI/4."))
 
 (defgeneric pi/4 (quantum-system qubit)
-  (:documentation "S-Gate, a.k.a., the {\pi}/4 Gate."))
+  (:documentation "S-Gate, a.k.a., the {\\pi}/4 Gate."))
 
 ;;;; S^dagger (adjoint pi/4)
 
 (defgeneric sdg (quantum-system qubit)
-  (:documentation "S^{\dagger}-Gate, a.k.a., the Adjoint of {\pi}/4."))
+  (:documentation "S^{\\dagger}-Gate, a.k.a., the Adjoint of {\\pi}/4."))
 
 (defgeneric s-dagger (quantum-system quantum-register)
   (:documentation "Alternate name for Quantum Operator #'SDG."))
@@ -257,7 +257,7 @@
 ;;;; Deutsch $D_{\theta}$ Gate:
 
 (defgeneric d-theta (quantum-system qubit[0] qubit[1] qubit[2] theta)
-  (:documentation "Deutsch D_{\theta} Singly-Universal Quantum Gate."))
+  (:documentation "Deutsch D_{\\theta} Singly-Universal Quantum Gate."))
 
 (defgeneric deutsch (quantum-system quantum-register theta)
   (:documentation "Alternate name for Quantum Operator D-THETA."))
