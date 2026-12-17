@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <title>PROTOCOL-PHI</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="96" cy="96" r="90" stroke="#1f2328" stroke-width="4"/>
+    <circle cx="96.00" cy="96.00" r="50.00" stroke="#1f2328" stroke-width="4"/>
+    <path d="M 46.00 96.00 A 50.00 14.00 0 0 1 146.00 96.00" stroke="#1f2328" stroke-width="3" stroke-dasharray="5 6"/>
+    <path d="M 46.00 96.00 A 50.00 14.00 0 0 0 146.00 96.00" stroke="#1f2328" stroke-width="3"/>
+    <polyline points="96.00,26.00 96.00,166.00" stroke="#1f2328" stroke-width="5"/>
+    <polyline points="96.00,96.00 128.14,57.70" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="125.85,68.46 128.14,57.70 117.94,61.82" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="106.00,22.00 106.00,40.00" stroke="#b31b1b" stroke-width="3"/>
+    <ellipse cx="115.00" cy="31.00" rx="4.5" ry="8" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="122.00,22.00 128.00,31.00 122.00,40.00" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="106.00,152.00 106.00,170.00" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="111.00,156.00 116.00,152.00 116.00,170.00" stroke="#b31b1b" stroke-width="3"/>
+    <polyline points="122.00,152.00 128.00,161.00 122.00,170.00" stroke="#b31b1b" stroke-width="3"/>
+  </g>
+</svg>

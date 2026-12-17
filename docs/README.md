@@ -95,6 +95,8 @@ Conventions used on every page:
 
 ---
 
+PROTOCOL-PHI logo, the letter phi as a Bloch sphere, drawn as SVG by Claude (Anthropic) for this project, orchestrated by "the Phoeron" Colin J.E. Lupton.
+
 Copyright &copy; 2022--2026, "the Phoeron" Colin J.E. Lupton
 
 Back to [//thephoeron.github.io/](https://thephoeron.github.io/)

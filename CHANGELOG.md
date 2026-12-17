@@ -55,8 +55,17 @@ longer have congruent lambda lists, so this is a major release.
   opens by saying that PROTOCOL-PHI's generic interface is the spec for
   custom quantum systems built with OPEN-BLACKFIRE, so user code uses both
   packages.
+- A project logo for the documentation site,
+  `docs/assets/images/protocol-phi-logo.svg`, with a 192 px PNG that the
+  site shows.
 - Continuous integration on GitHub Actions, on seven Common Lisp
   implementations (see the README).
+
+### Changed
+
+- The documentation site in `docs/` uses the Minimal theme for GitHub
+  Pages, pinned to its latest release, v0.2.0, in place of the Hacker
+  theme.
 
 ### Fixed
 
