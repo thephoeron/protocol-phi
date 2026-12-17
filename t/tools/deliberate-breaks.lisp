@@ -101,7 +101,15 @@
      (blackfire-class-is-a-standard-class))
     ("the system has no version (1.0.0's bug)"
      (setf (asdf:component-version (asdf:find-system "protocol-phi")) nil)
-     (system-version-is-semver))))
+     (system-version-is-semver))
+    ("a new export has no docs entry"
+     (export (intern "TELEPORT" :protocol-phi) :protocol-phi)
+     (docs-cover-exports))
+    ("the docs parser reads every heading as \"## \", losing alternate names' main gates"
+     (defun heading-level (line)
+       (let ((hashes (and (plusp (length line)) (position #\Space line))))
+         (and hashes (<= 2 hashes 3) (every (lambda (c) (char= c #\#)) (subseq line 0 hashes)) 2)))
+     (docs-cover-exports docs-check-catches))))
 
 (defun child-setup ()
   "Evals that load the library and its tests in a child SBCL.  Each is read

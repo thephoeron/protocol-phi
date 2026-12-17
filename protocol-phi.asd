@@ -38,6 +38,7 @@
                (:file "suite")
                (:file "known-answers")
                (:file "properties")
-               (:file "hardening"))
+               (:file "hardening")
+               (:file "docs"))
   :perform (test-op (op c)
              (symbol-call :cl-falsify :test-system "PROTOCOL-PHI-TEST:ALL")))

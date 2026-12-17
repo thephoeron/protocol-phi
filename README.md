@@ -7,8 +7,19 @@ the [OPEN-BLACKFIRE][] project.
 
 PROTOCOL-PHI is a gate-model, qubit-based interface. It defines generic
 functions for the quantum functors, gates and measurements, and the classes an
-implementation specializes them on, and no methods: a back end supplies the
-methods for its own classes.
+implementation specializes them on. Its only methods are the ones that pass
+an alternate gate name's arguments on to the main name: a back end supplies
+the methods for its own classes.
+
+## Documentation
+
+PROTOCOL-PHI's generic interface is the spec you follow to define your own
+custom quantum systems with OPEN-BLACKFIRE, so your own code uses both
+packages: your system depends on `open-blackfire` and `protocol-phi`, and
+your package uses `protocol-phi`. The [API documentation](docs/README.md)
+in `docs/` has an entry with an example for every exported symbol, and
+gives each gate's qubits, parameters and standard definition with its
+source.
 
 ## Overview
 
@@ -73,14 +84,17 @@ the published API. The property tests define a recording implementation, one
 method on every generic function, and check over drawn calls that each method
 receives exactly the arguments it was given; they also define drawn chains of
 subclasses. The hardening tests check that a call no method covers, or a call
-with the wrong number of arguments, signals an error. Each test states a
-prediction that could be false and records its seed, so any failure can be
-replayed. A pass means the predictions survived the trials run: they are
+with the wrong number of arguments, signals an error. The docs tests check
+that every exported symbol has an entry with an example in `docs/`. Each
+test states a prediction that could be false and records its seed, so any
+failure can be replayed. A pass means the predictions survived the trials run: they are
 corroborated, not proven.
 
-Two tools live in `t/tools/`: `coverage.lisp` (coverage with sb-cover, report
-in `./coverage/`) and `deliberate-breaks.lisp` (breaks the library on purpose,
-in a fresh SBCL for each break, to show that the tests notice).
+Three tools live in `t/tools/`: `coverage.lisp` (coverage with sb-cover,
+report in `./coverage/`), `deliberate-breaks.lisp` (breaks the library on
+purpose, in a fresh SBCL for each break, to show that the tests notice) and
+`check-doc-examples.lisp` (runs a docs page's examples in a fresh SBCL and
+compares the values shown).
 
 [cl-falsify]: https://github.com/thephoeron/cl-falsify
 
@@ -115,8 +129,9 @@ Results are from the CI run on 2026-12-17.
 
 Release 2.0.0 was prepared by Claude (Anthropic's AI model): it reviewed the
 code, fixed the bugs listed in the [changelog](CHANGELOG.md), and wrote the
-cl-falsify suite, the CI and this README. It was orchestrated by "the
-Phoeron" Colin J.E. Lupton, who wrote PROTOCOL-PHI and maintains it.
+cl-falsify suite, the CI, this README and the API documentation in
+`docs/`. It was orchestrated by "the Phoeron" Colin J.E. Lupton, who wrote
+PROTOCOL-PHI and maintains it.
 
 ## License
 

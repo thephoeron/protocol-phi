@@ -35,16 +35,26 @@ longer have congruent lambda lists, so this is a major release.
   on an alternate name for its own subclass of `quantum-system` is more
   specific, so it runs instead.
 - `square-root-of-swap` is exported. Version 1.0.0 defined it as the
-  alternate name of `sqrt-swap`, but left it out of the export list. None of OPEN-BLACKFIRE's dependencies exports a symbol of that
-  name, so packages that use PROTOCOL-PHI alongside them gain no conflict.
+  alternate name of `sqrt-swap`, but left it out of the export list. None
+  of OPEN-BLACKFIRE's dependencies exports a symbol of that name, so
+  packages that use PROTOCOL-PHI alongside them gain no conflict.
 - A test suite, `protocol-phi/test`, written with
-  [cl-falsify](https://github.com/thephoeron/cl-falsify): 18 tests that
-  check the interface against the published API and check that an
-  implementation written against it receives its calls unchanged. Run it
+  [cl-falsify](https://github.com/thephoeron/cl-falsify): 20 tests that
+  check the interface against the published API, check that an
+  implementation written against it receives its calls unchanged, and
+  check that the API documentation covers every exported symbol. Run it
   with `(asdf:test-system "protocol-phi")`.
-- `t/tools/coverage.lisp` (sb-cover report) and
+- `t/tools/coverage.lisp` (sb-cover report),
   `t/tools/deliberate-breaks.lisp` (breaks the library on purpose to show
-  that the tests notice).
+  that the tests notice) and `t/tools/check-doc-examples.lisp` (runs a
+  docs page's examples and compares the values shown).
+- API documentation in `docs/`, in the style of cl-falsify's: an entry
+  for every exported symbol with its kind, syntax, what it stands for (for
+  a gate, its qubits, parameters and standard definition with a source),
+  what it signals, and an example whose values were checked on SBCL. It
+  opens by saying that PROTOCOL-PHI's generic interface is the spec for
+  custom quantum systems built with OPEN-BLACKFIRE, so user code uses both
+  packages.
 - Continuous integration on GitHub Actions, on seven Common Lisp
   implementations (see the README).
 
