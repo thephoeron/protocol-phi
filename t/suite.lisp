@@ -114,7 +114,7 @@
 ;;; (name and declared type).
 
 (defparameter +classes+
-  '((phi:blackfire-class standard-class (standard-class) ())
+  '((phi:blackfire-class cl:standard-class (standard-class) ())
     (phi:blackfire-object phi:blackfire-class (standard-object) ())
     (phi:quantum-object phi:blackfire-class (phi:blackfire-object) ())
     (phi:quantum-state phi:blackfire-class (phi:quantum-object) ())

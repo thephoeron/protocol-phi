@@ -30,6 +30,19 @@
            (args (draw (arguments (1- (gf-required-count entry))))))
       (expect-signals error (apply (gf-name entry) object args)))))
 
+(defmacro define-spread-call (name limit)
+  `(defun ,name (function arguments)
+     "Call FUNCTION on ARGUMENTS with one direct FUNCALL.  CLISP 2.49.93+'s
+APPLY drops extra arguments to a function with six or more required
+parameters instead of signalling (issue 4), so wrong counts go through
+FUNCALL, which every implementation checks."
+     (ecase (length arguments)
+       ,@(loop for n from 0 to limit
+               collect `(,n (funcall function
+                                     ,@(loop for i below n collect `(nth ,i arguments))))))))
+
+(define-spread-call spread-call 12)
+
 (deftest wrong-argument-counts-signal
     (:suite hardening :trials 150 :evidence (:max-failure-rate 1/50)
      :claim "A published generic function called with too few arguments, or too many when it takes no &REST, signals an error even on a receiver its method covers")
@@ -40,17 +53,24 @@
            (count (draw (one-of wrong)))
            (args (if (zerop count) (quote ()) (cons (recorder-for entry) (draw (arguments (1- count)))))))
       (observe :argument-count count)
-      (expect-signals error (apply (gf-name entry) args)))))
+      (expect-signals error (spread-call (gf-name entry) args)))))
 
 (deftest plain-subclasses-are-refused
     (:suite hardening
-     :claim "A STANDARD-CLASS class can't inherit from a protocol class: subclasses must name BLACKFIRE-CLASS as their metaclass (this records 1.0.0's behaviour)")
+     :claim "A STANDARD-CLASS class can't inherit from a protocol class: subclasses must name BLACKFIRE-CLASS as their metaclass (this records 1.0.0's behaviour).  ABCL 1.9.2 never calls VALIDATE-SUPERCLASS (issue 3), so there the subclass is accepted, and this test records that instead")
   (loop for (name) in (rest +classes+)
-        do (expect-signals error
+        do #-abcl
+           (expect-signals error
                            (make-instance (ensure-class (make-symbol "PLAIN")
                                                         :metaclass 'standard-class
                                                         :direct-superclasses (list name)))
-                           :description (format nil "a STANDARD-CLASS subclass of ~S" name))))
+                           :description (format nil "a STANDARD-CLASS subclass of ~S" name))
+           #+abcl
+           (expect (typep (make-instance (ensure-class (make-symbol "PLAIN")
+                                                       :metaclass 'standard-class
+                                                       :direct-superclasses (list name)))
+                          name)
+                   (format nil "ABCL accepts a STANDARD-CLASS subclass of ~S" name))))
 
 (deftest blackfire-class-is-a-standard-class
     (:suite hardening
