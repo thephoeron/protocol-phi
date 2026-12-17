@@ -44,6 +44,16 @@
                                    (generic-function-methods gf))
                         :description (format nil "~S has no methods but the test suite's" name)))))))
 
+(deftest alternate-names-share-lambda-lists
+    (:suite known-answers
+     :claim "Each alternate name is a separate generic function with exactly its main name's lambda list, parameter names included")
+  (loop for (alias main) in +alternate-names+
+        do (expect (not (eq (fdefinition alias) (fdefinition main)))
+                   (format nil "~S is its own generic function" alias))
+           (expect-equal (names-of (generic-function-lambda-list (fdefinition main)))
+                         (names-of (generic-function-lambda-list (fdefinition alias)))
+                         :description (format nil "lambda list of ~S matches ~S" alias main))))
+
 (deftest generic-functions-are-documented
     (:suite known-answers :claim "Every generic function has a non-empty docstring")
   (dolist (entry +generic-functions+)

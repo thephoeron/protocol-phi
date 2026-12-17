@@ -11,7 +11,7 @@
 ;;; PROTOCOL-PHI is an interface: generic functions with no methods, and
 ;;; the classes an implementation specializes them on.  So the tests check
 ;;; the interface itself against the published API (the tables below, the
-;;; API of release 1.0.0 plus the export added in 1.1.0), and check that an
+;;; API of release 2.0.0), and check that an
 ;;; implementation written against it gets what it expects: its methods are
 ;;; found and called with the arguments given, its subclasses can be made,
 ;;; and a call the implementation doesn't cover signals an error.
@@ -30,8 +30,9 @@
 
 ;;; The published API.  Each entry is a generic function's name and its
 ;;; lambda list, in the order of generic-api.lisp.  Version 1.0.0 had all of
-;;; them; 1.1.0 exported SQUARE-ROOT-OF-SWAP, which 1.0.0 defined but left
-;;; out of the export list.
+;;; them; 2.0.0 exported SQUARE-ROOT-OF-SWAP, which 1.0.0 defined but left
+;;; out of the export list, gave FREDKIN and CSWAP the three qubits of the
+;;; Fredkin gate, and gave each alternate name its main name's lambda list.
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
 ;; Needed at compile time by DEFINE-RECORDING-METHODS below.
@@ -46,25 +47,25 @@
     (phi:controlled-adjoint (quantum-function &rest args))
     ;; Quantum operators
     (phi:u (quantum-system qubit theta phi lamda))
-    (phi:unitary (quantum-system quantum-register theta phi lamda))
+    (phi:unitary (quantum-system qubit theta phi lamda))
     (phi:pauli-x (quantum-system qubit))
-    (phi:x (quantum-system quantum-register))
+    (phi:x (quantum-system qubit))
     (phi:qnot (quantum-system qubit))
-    (phi:quantum-not (quantum-system quantum-register))
+    (phi:quantum-not (quantum-system qubit))
     (phi:pauli-y (quantum-system qubit))
-    (phi:y (quantum-system quantum-register))
+    (phi:y (quantum-system qubit))
     (phi:pauli-z (quantum-system qubit))
-    (phi:z (quantum-system quantum-register))
+    (phi:z (quantum-system qubit))
     (phi:cnot (quantum-system qubit[0] qubit[1]))
-    (phi:controlled-not (quantum-system quantum-register))
+    (phi:controlled-not (quantum-system qubit[0] qubit[1]))
     (phi:square-root-of-not (quantum-system qubit))
-    (phi:srn (quantum-system quantum-register))
+    (phi:srn (quantum-system qubit))
     (phi:nand (quantum-system qubit[0] qubit[1] qubit[2]))
     (phi:hadamard (quantum-system qubit))
-    (phi:h (quantum-system quantum-register))
+    (phi:h (quantum-system qubit))
     (phi:u-theta (quantum-system qubit theta))
     (phi:controlled-phase (quantum-system qubit[0] qubit[1] alpha))
-    (phi:cphase (quantum-system quantum-register alpha))
+    (phi:cphase (quantum-system qubit[0] qubit[1] alpha))
     (phi:u2 (quantum-system qubit phi theta psi alpha))
     (phi:swap (quantum-system qubit[0] qubit[1]))
     (phi:id (quantum-system qubit))
@@ -76,35 +77,35 @@
     (phi:r[x] (quantum-system qubit theta))
     (phi:r[y] (quantum-system qubit theta))
     (phi:r[z] (quantum-system qubit phi))
-    (phi:t-gate (quantum-system quantum-register))
+    (phi:t-gate (quantum-system qubit))
     (phi:pi/8 (quantum-system qubit))
-    (phi:adjoint-pi/8 (quantum-system quantum-register))
+    (phi:adjoint-pi/8 (quantum-system qubit))
     (phi:t-dagger (quantum-system qubit))
-    (phi:tdg (quantum-system quantum-register))
-    (phi:s-gate (quantum-system quantum-register))
+    (phi:tdg (quantum-system qubit))
+    (phi:s-gate (quantum-system qubit))
     (phi:pi/4 (quantum-system qubit))
     (phi:sdg (quantum-system qubit))
-    (phi:s-dagger (quantum-system quantum-register))
-    (phi:adjoint-pi/4 (quantum-system quantum-register))
+    (phi:s-dagger (quantum-system qubit))
+    (phi:adjoint-pi/4 (quantum-system qubit))
     (phi:sqrt-swap (quantum-system qubit[0] qubit[1]))
-    (phi:square-root-of-swap (quantum-system quantum-register))
+    (phi:square-root-of-swap (quantum-system qubit[0] qubit[1]))
     (phi:controlled-pauli-x (quantum-system control target))
-    (phi:cx (quantum-system quantum-register))
+    (phi:cx (quantum-system control target))
     (phi:controlled-pauli-y (quantum-system control target))
-    (phi:cy (quantum-system quantum-register))
+    (phi:cy (quantum-system control target))
     (phi:controlled-pauli-z (quantum-system control target))
-    (phi:cz (quantum-system quantum-register))
+    (phi:cz (quantum-system control target))
     (phi:controlled-hadamard (quantum-system control target))
-    (phi:ch (quantum-system quantum-register))
+    (phi:ch (quantum-system control target))
     (phi:toffoli (quantum-system qubit[0] qubit[1] qubit[2]))
     (phi:ccnot (quantum-system qubit[0] qubit[1] qubit[2]))
-    (phi:fredkin (quantum-system qubit))
-    (phi:cswap (quantum-system qubit))
+    (phi:fredkin (quantum-system qubit[0] qubit[1] qubit[2]))
+    (phi:cswap (quantum-system qubit[0] qubit[1] qubit[2]))
     (phi:ising (quantum-system qubit[0] qubit[1] phi))
     (phi:d-theta (quantum-system qubit[0] qubit[1] qubit[2] theta))
-    (phi:deutsch (quantum-system quantum-register theta))
+    (phi:deutsch (quantum-system qubit[0] qubit[1] qubit[2] theta))
     (phi:b[3] (quantum-system qubit[0] qubit[1] phi alpha theta))
-    (phi:barenco (quantum-system quantum-register phi alpha theta))
+    (phi:barenco (quantum-system qubit[0] qubit[1] phi alpha theta))
     (phi:measure (quantum-system quantum-register))
     (phi:m (quantum-system quantum-register))
     (phi:non-demolition-measurement (quantum-system quantum-register))
@@ -124,6 +125,20 @@
      ((operator phi:quantum-operator) (arguments (vector phi:quantum-state *))))
     (phi:quantum-system phi:blackfire-class (phi:quantum-object)
      ((state-space phi:quantum-state-space) (operations (vector phi:quantum-operation *))))))
+
+(defparameter +alternate-names+
+  '((phi:unitary phi:u) (phi:x phi:pauli-x) (phi:quantum-not phi:qnot)
+    (phi:y phi:pauli-y) (phi:z phi:pauli-z) (phi:controlled-not phi:cnot)
+    (phi:srn phi:square-root-of-not) (phi:h phi:hadamard)
+    (phi:cphase phi:controlled-phase) (phi:t-gate phi:pi/8)
+    (phi:adjoint-pi/8 phi:t-dagger) (phi:tdg phi:t-dagger) (phi:s-gate phi:pi/4)
+    (phi:s-dagger phi:sdg) (phi:adjoint-pi/4 phi:sdg)
+    (phi:square-root-of-swap phi:sqrt-swap) (phi:cx phi:controlled-pauli-x)
+    (phi:cy phi:controlled-pauli-y) (phi:cz phi:controlled-pauli-z)
+    (phi:ch phi:controlled-hadamard) (phi:ccnot phi:toffoli) (phi:cswap phi:fredkin)
+    (phi:deutsch phi:d-theta) (phi:barenco phi:b[3]) (phi:m phi:measure)
+    (phi:ndm phi:non-demolition-measurement))
+  "Each alternate name and the main name its docstring points to.")
 
 (defun gf-name (entry) (first entry))
 (defun gf-lambda-list (entry) (second entry))

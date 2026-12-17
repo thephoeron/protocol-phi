@@ -23,10 +23,21 @@
     ("the PHI nickname is gone"
      (rename-package :protocol-phi "PROTOCOL-PHI" '("Q-PHI"))
      (package-names))
-    ("FREDKIN takes three qubits instead of one"
+    ("FREDKIN goes back to one qubit (1.0.0's lambda list)"
      (progn (fmakunbound 'phi:fredkin)
-            (defgeneric phi:fredkin (quantum-system qubit[0] qubit[1] qubit[2])))
-     (generic-functions-have-published-lambda-lists implementations-receive-their-calls))
+            (defgeneric phi:fredkin (quantum-system qubit)))
+     (generic-functions-have-published-lambda-lists alternate-names-share-lambda-lists))
+    ("CX takes one register again (1.0.0's lambda list)"
+     (progn (fmakunbound 'phi:cx)
+            (defgeneric phi:cx (quantum-system quantum-register)))
+     (generic-functions-have-published-lambda-lists alternate-names-share-lambda-lists))
+    ("BARENCO's parameters reordered to (alpha phi theta)"
+     (progn (fmakunbound 'phi:barenco)
+            (defgeneric phi:barenco (quantum-system qubit[0] qubit[1] alpha phi theta)))
+     (generic-functions-have-published-lambda-lists alternate-names-share-lambda-lists))
+    ("X is the same function as PAULI-X"
+     (setf (fdefinition 'phi:x) (fdefinition 'phi:pauli-x))
+     (alternate-names-share-lambda-lists))
     ("a default method answers NIL for every receiver"
      (dolist (entry +generic-functions+)
        (let ((ll (gf-lambda-list entry)))
