@@ -80,7 +80,30 @@ in a fresh SBCL for each break, to show that the tests notice).
 
 ## Platform Support
 
-CI_TABLE_PLACEHOLDER
+CI runs the test suite on GitHub Actions for every push and pull request that
+changes Lisp code, a system definition or the CI itself, on Ubuntu 24.04
+(x86-64), with each Lisp installed from its most recent binary release:
+
+| Implementation | Version | Result |
+|----------------|---------|--------|
+| SBCL | 2.6.11 (sbcl.org binary release) | passes: 15 tests, 611 trials |
+| Clozure CL | 1.14 (binary release) | passes: 15 tests, 611 trials |
+| ECL | 21.2.1 (Ubuntu's package; ECL publishes no Linux binaries) | passes: 15 tests, 611 trials |
+| ABCL | 1.9.2 (abcl.org binary release, on OpenJDK 17.0.21.1) | passes: 15 tests, 611 trials |
+| Clasp | 3.0.1-432-g90f0ff882 (the developers' nightly Ubuntu 24.04 package) | passes: 15 tests, 611 trials |
+| CLISP | 2.49.93+ (Ubuntu's package 1:2.49.20210628.gitde01f0f-3.1build3) | passes: 15 tests, 611 trials |
+| CMUCL | 21f (common-lisp.net binary release) | passes: 15 tests, 611 trials |
+
+Only SBCL's result decides whether a CI run passes; each of the others shows
+its own pass or fail. GCL is not tested, because Quicklisp does not support it.
+
+Two implementations differ from the rest, and the suite records it:
+ABCL 1.9.2 never calls `VALIDATE-SUPERCLASS`, so it accepts a `STANDARD-CLASS`
+subclass of a protocol class that the others refuse (issue 3), and CLISP's
+`APPLY` drops extra arguments to a function with six or more required
+parameters instead of signalling (issue 4).
+
+Results are from the CI run on 2026-12-17.
 
 ## About this release
 
