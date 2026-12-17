@@ -106,13 +106,13 @@ changes Lisp code, a system definition or the CI itself, on Ubuntu 24.04
 
 | Implementation | Version | Result |
 |----------------|---------|--------|
-| SBCL | 2.6.11 (sbcl.org binary release) | passes: 18 tests, 763 trials |
-| Clozure CL | 1.14 (binary release) | passes: 18 tests, 763 trials |
-| ECL | 21.2.1 (Ubuntu's package; ECL publishes no Linux binaries) | passes: 18 tests, 763 trials |
-| ABCL | 1.9.2 (abcl.org binary release, on OpenJDK 17.0.21.1) | passes: 18 tests, 763 trials |
-| Clasp | 3.0.1-432-g90f0ff882 (the developers' nightly Ubuntu 24.04 package) | passes: 18 tests, 763 trials |
-| CLISP | 2.49.93+ (Ubuntu's package 1:2.49.20210628.gitde01f0f-3.1build3) | passes: 18 tests, 763 trials |
-| CMUCL | 21f (common-lisp.net binary release) | passes: 18 tests, 763 trials |
+| SBCL | 2.6.11 (sbcl.org binary release) | passes: 20 tests, 765 trials |
+| Clozure CL | 1.14 (binary release) | passes: 20 tests, 765 trials |
+| ECL | 21.2.1 (Ubuntu's package; ECL publishes no Linux binaries) | passes: 20 tests, 765 trials |
+| ABCL | 1.9.2 (abcl.org binary release, on OpenJDK 17.0.21.1) | passes: 20 tests, 765 trials |
+| Clasp | 3.0.1-432-g90f0ff882 (the developers' nightly Ubuntu 24.04 package) | passes: 20 tests, 765 trials |
+| CLISP | 2.49.93+ (Ubuntu's package 1:2.49.20210628.gitde01f0f-3.1build3) | passes: 20 tests, 765 trials |
+| CMUCL | 21f (common-lisp.net binary release) | passes: 20 tests, 765 trials |
 
 Only SBCL's result decides whether a CI run passes; each of the others shows
 its own pass or fail. GCL is not tested, because Quicklisp does not support it.
