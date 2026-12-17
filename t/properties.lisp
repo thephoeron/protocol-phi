@@ -18,6 +18,22 @@
       (expect-equal (list* :called (gf-name entry) receiver args) result :test #'eq-tree
                     :description "the method saw the receiver and arguments, each the same object"))))
 
+(deftest alternate-names-pass-on
+    (:suite properties :trials 150 :evidence (:max-failure-rate 1/50)
+     :claim "An alternate name called on a QUANTUM-SYSTEM with methods only on the main names reaches the main gate with the same receiver and arguments, unchanged")
+  (with-factors ((pair (alternate-names)))
+    (destructuring-bind (alias main) pair
+      (let* ((receiver (make-instance 'main-only-system))
+             (args (draw (arguments (1- (gf-required-count (assoc alias +generic-functions+))))))
+             (result (handler-case (apply alias receiver args) (error () :signalled))))
+        (observe :alternate-name alias)
+        ;; Recorded as a prediction, not left to signal: the condition's
+        ;; message names the fresh receiver, so a replay couldn't match it.
+        (when (expect (not (eq result :signalled))
+                      (format nil "~S reaches a method on a QUANTUM-SYSTEM" alias))
+          (expect-equal (list* :main main receiver args) result :test #'eq-tree
+                        :description "the main gate's method saw the receiver and arguments, each the same object"))))))
+
 (defun eq-tree (a b)
   "EQUAL, but leaves compared with EQL, so a copied string or vector fails."
   (cond ((and (consp a) (consp b)) (and (eq-tree (car a) (car b)) (eq-tree (cdr a) (cdr b))))

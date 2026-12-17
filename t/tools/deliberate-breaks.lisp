@@ -35,6 +35,16 @@
      (progn (fmakunbound 'phi:barenco)
             (defgeneric phi:barenco (quantum-system qubit[0] qubit[1] alpha phi theta)))
      (generic-functions-have-published-lambda-lists alternate-names-share-lambda-lists))
+    ("CX's pass-on method is removed"
+     (remove-method #'phi:cx (find-method #'phi:cx '() (list (find-class 'phi:quantum-system) (find-class t) (find-class t))))
+     (generic-functions-have-published-lambda-lists alternate-names-pass-on))
+    ("BARENCO passes PHI and ALPHA on swapped"
+     (defmethod phi:barenco ((s phi:quantum-system) q0 q1 phi alpha theta)
+       (phi:b[3] s q0 q1 alpha phi theta))
+     (alternate-names-pass-on))
+    ("H passes on to PAULI-X instead of HADAMARD"
+     (defmethod phi:h ((s phi:quantum-system) q) (phi:pauli-x s q))
+     (alternate-names-pass-on))
     ("X is the same function as PAULI-X"
      (setf (fdefinition 'phi:x) (fdefinition 'phi:pauli-x))
      (alternate-names-share-lambda-lists))

@@ -191,5 +191,24 @@ type on them, so an implementation's method must receive each unchanged.")
 
 (define-recording-methods)
 
+;;; A main-names-only implementation: methods on the main gates of the
+;;; alternate names and on nothing else, so a call through an alternate name
+;;; reaches it only by the library's pass-on method.
+
+(defclass main-only-system (phi:quantum-system) () (:metaclass phi:blackfire-class))
+
+(defmacro define-main-only-methods ()
+  `(progn
+     ,@(loop for main in (remove-duplicates (mapcar #'second +alternate-names+))
+             collect (let ((rest (rest (gf-lambda-list (assoc main +generic-functions+)))))
+                       `(defmethod ,main ((s main-only-system) ,@rest)
+                          (list :main ',main s ,@rest))))))
+
+(define-main-only-methods)
+
+(defun alternate-names ()
+  (make-generator (lambda (prng) (nth (prng-below prng (length +alternate-names+)) +alternate-names+))
+                  "the alternate gate names and their main names"))
+
 (defun recorder-for (entry)
   (make-instance (if (functor-p entry) 'recording-operator 'recording-system)))

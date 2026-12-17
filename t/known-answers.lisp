@@ -28,7 +28,7 @@
 
 (deftest generic-functions-have-published-lambda-lists
     (:suite known-answers
-     :claim "Each published name is a generic function with no methods of its own and the published lambda list")
+     :claim "Each published name is a generic function with the published lambda list; a main name has no methods of its own, and an alternate name has exactly one, on QUANTUM-SYSTEM")
   (dolist (entry +generic-functions+)
     (let ((name (gf-name entry)))
       (when (expect (and (fboundp name) (typep (fdefinition name) 'generic-function))
@@ -37,12 +37,15 @@
           (expect-equal (names-of (gf-lambda-list entry))
                         (names-of (generic-function-lambda-list gf))
                         :description (format nil "lambda list of ~S" name))
-          (expect-equal '()
-                        (remove-if (lambda (m) (some (lambda (s) (member (and (typep s 'class) (class-name s))
-                                                                         '(recording-system recording-operator)))
-                                                     (method-specializers m)))
-                                   (generic-function-methods gf))
-                        :description (format nil "~S has no methods but the test suite's" name)))))))
+          (expect-equal (if (assoc name +alternate-names+) '((phi:quantum-system)) '())
+                        (mapcar (lambda (m) (mapcar (lambda (s) (and (typep s 'class) (class-name s)))
+                                                    (remove (find-class t) (method-specializers m))))
+                                (remove-if (lambda (m) (some (lambda (s) (member (and (typep s 'class) (class-name s))
+                                                                                 '(recording-system recording-operator
+                                                                                   main-only-system)))
+                                                             (method-specializers m)))
+                                           (generic-function-methods gf)))
+                        :description (format nil "~S's own methods, by specializer" name)))))))
 
 (deftest alternate-names-share-lambda-lists
     (:suite known-answers
@@ -53,6 +56,16 @@
            (expect-equal (names-of (generic-function-lambda-list (fdefinition main)))
                          (names-of (generic-function-lambda-list (fdefinition alias)))
                          :description (format nil "lambda list of ~S matches ~S" alias main))))
+
+(deftest alternate-name-methods-take-precedence
+    (:suite known-answers
+     :claim "An implementation's own method on an alternate name, for its subclass of QUANTUM-SYSTEM, runs instead of the pass-on method")
+  (loop for (alias) in +alternate-names+
+        do (let* ((entry (assoc alias +generic-functions+))
+                  (receiver (make-instance 'recording-system))
+                  (args (make-list (1- (gf-required-count entry)) :initial-element :q)))
+             (expect-equal (list* :called alias receiver args) (apply alias receiver args)
+                           :description (format nil "~S runs the implementation's method" alias)))))
 
 (deftest generic-functions-are-documented
     (:suite known-answers :claim "Every generic function has a non-empty docstring")
